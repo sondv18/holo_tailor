@@ -1,0 +1,37 @@
+HOLO Tailor - HƯỚNG DẪN NHANH (bản chạy trên máy Windows)
+==========================================================
+
+1. KHỞI ĐỘNG
+   - Bấm biểu tượng "HOLO Tailor" trên màn hình. Cửa sổ ứng dụng tự mở.
+   - Biểu tượng nhỏ ở khay hệ thống (góc phải thanh tác vụ): bấm đúp để mở lại
+     cửa sổ; chuột phải để Sao lưu ngay / Mở thư mục dữ liệu / Thoát.
+   - Muốn dùng Chrome: chuột phải biểu tượng khay > Mở bằng trình duyệt (hoặc
+     Sao chép địa chỉ rồi dán vào trình duyệt). Chỉ mở được trên chính máy này;
+     điện thoại, máy tính bảng trong tiệm cùng dùng thì bật truy cập qua Wi-Fi
+     (mạng LAN), hoặc cài bản máy chủ (VPS), xem docs/04-cai-dat-vps.md.
+   - Lần đầu: tạo tài khoản chủ tiệm.
+
+2. BẮT ĐẦU
+   - Cài đặt > Tiệm: tên tiệm, địa chỉ, số điện thoại, cọc tối thiểu, số ngày
+     hẹn trả gợi ý, điều khoản in trên biên nhận.
+   - Bảng giá: mẫu may đo (giá, đơn giá công từng công đoạn cắt, may, vắt sổ,
+     đính cúc, là) và hạng mục sửa (lên gấu, bóp eo...).
+   - Nhân viên: thợ may, tài khoản cho tiếp khách, thủ kho vải, quản lý.
+   - Kho vải: thêm vải (theo mét), phụ liệu, nhập kho.
+   - Đơn may > Nhận đơn: đo khách, chọn mẫu, vải, hẹn thử, hẹn trả, cọc.
+     In biên nhận cho khách, in phiếu cho thợ.
+   - Mở đơn để giao công đoạn cho thợ, ghi kết quả thử, chỉnh số đo, ghi phát
+     sinh cho khách duyệt, lấy vải, kiểm tra, giao hàng và thu tiền.
+   - Thợ dùng Bảng việc để xem đơn theo bước và báo xong công đoạn.
+   - Lịch hẹn: các lần thử và hẹn trả trong tuần.
+
+3. DỮ LIỆU & SAO LƯU
+   - Dữ liệu nằm ở %LOCALAPPDATA%\TailorHoloAI\data (bản portable: thư mục
+     data cạnh TailorHoloAI.exe).
+   - Tự sao lưu mỗi ngày và mỗi lần thoát, vào thư mục data\backups.
+   - Khi chuyển sang máy khác: chép nguyên thư mục data (gồm cả file secret.key).
+
+4. GỠ CÀI ĐẶT
+   - Bộ cài hỏi có xóa dữ liệu không. Chọn Không nếu sẽ cài lại.
+
+Mã nguồn và giấy phép: GPL-3.0-or-later, xem LICENSE.txt và README.

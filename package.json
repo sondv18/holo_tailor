@@ -1,0 +1,36 @@
+{
+  "name": "holo-tailor",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "HOLO Tailor - quản lý tiệm may đo, sửa quần áo, đồng phục: đơn may nhiều trạng thái, số đo theo phiên bản, hẹn thử, công đoạn và tiền công thợ, kho vải, thu chi; chạy trên máy hoặc trên VPS",
+  "license": "GPL-3.0-or-later",
+  "packageManager": "pnpm@10.34.10",
+  "engines": {
+    "node": ">=26"
+  },
+  "scripts": {
+    "dev": "pnpm --parallel --filter ./apps/* dev",
+    "build": "pnpm --filter @tailor/web build && pnpm --filter @tailor/server build",
+    "typecheck": "pnpm -r typecheck",
+    "lint": "eslint .",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "package": "node scripts/package.mjs",
+    "licenses": "node scripts/check-licenses.mjs"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.0",
+    "eslint": "^9.39.0",
+    "eslint-plugin-react-hooks": "^7.0.0",
+    "globals": "^16.5.0",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.46.0",
+    "vitest": "^4.0.0"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "esbuild"
+    ]
+  }
+}
