@@ -558,7 +558,7 @@ function Tasks({ job: j, onChange }: { job: JobDto; onChange: (r: JobDto | undef
                           {showMoney && <td className="py-1.5 pr-2 text-right whitespace-nowrap text-slate-500">{fmtVnd(x.amount)}</td>}
                           <td className="py-1.5 pr-2">
                             {open && x.status === 'todo' && can('job.assign') ? (
-                              <Select className="h-8 min-w-28 max-w-40" value={x.staffId ?? ''} onChange={(e) => e.target.value && void assign(x, e.target.value)}>
+                              <Select className="h-8 max-w-40" value={x.staffId ?? ''} onChange={(e) => e.target.value && void assign(x, e.target.value)}>
                                 <option value="">{t('Chưa giao')}</option>
                                 {tailors.map((s) => (
                                   <option key={s.id} value={s.id}>
