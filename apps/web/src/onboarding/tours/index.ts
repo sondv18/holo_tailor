@@ -101,8 +101,8 @@ const catalog: TourDef = {
     {
       target: 'catalog-tabs',
       route: '/catalog',
-      title: 'May đo và sửa đồ',
-      body: 'Tab May đo là các mẫu may (áo dài, vest, sơ mi, quần âu…); tab Sửa đồ là hạng mục sửa nhanh (lên gấu, thu eo, thay khóa…).',
+      title: 'May đo và sửa quần áo',
+      body: 'Tab May đo là các mẫu may (áo dài, vest, sơ mi, quần âu…); tab Sửa quần áo là hạng mục sửa nhanh (lên gấu, thu eo, thay khóa…).',
       side: 'bottom',
     },
     {
