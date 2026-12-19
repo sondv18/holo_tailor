@@ -915,4 +915,7 @@ export const EN: Record<string, string> = {
   'Tên đăng nhập chỉ gồm chữ không dấu, số và . _ @ -': 'Usernames may only contain plain letters, digits and . _ @ -',
   'Trường {a} quá dài': 'Field {a} is too long',
   'Đăng nhập sai nhiều lần, thử lại sau {a} giây': 'Too many failed sign-ins, try again in {a} seconds',
+
+  // Hướng dẫn
+  'Hướng dẫn': 'Guide',
 };

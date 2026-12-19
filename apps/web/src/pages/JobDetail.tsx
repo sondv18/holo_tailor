@@ -164,7 +164,7 @@ export default function JobDetail() {
       </div>
 
       {open && (
-        <Card>
+        <Card tour="job-actions">
           <div className="flex flex-wrap items-center gap-2">
             {next}
             <span className="flex-1" />
@@ -349,7 +349,7 @@ function Measures({ job: j }: { job: JobDto; onChange: (r: JobDto | undefined) =
 function Fittings({ job: j }: { job: JobDto }) {
   if (j.kind === 'alter' && !j.fittings.length) return null;
   return (
-    <Card title={t('Lịch thử')}>
+    <Card tour="job-fittings" title={t('Lịch thử')}>
       {!j.fittings.length ? (
         <p className="text-sm text-slate-500">{t('Chưa hẹn thử.')}</p>
       ) : (
@@ -381,7 +381,7 @@ function Lines({ job: j, onChange }: { job: JobDto; onChange: (r: JobDto | undef
   const rounds = [...new Set(j.lines.map((l) => l.round))];
   const nameOf = (id: string | null) => j.lines.find((x) => x.id === id)?.name;
   return (
-    <Card title={t('Sản phẩm, vải, phát sinh')}>
+    <Card tour="job-lines" title={t('Sản phẩm, vải, phát sinh')}>
       <div className="overflow-x-auto">
         <table className="w-full text-sm">
           <thead>
@@ -507,6 +507,7 @@ function Tasks({ job: j, onChange }: { job: JobDto; onChange: (r: JobDto | undef
   const unassigned = j.tasks.filter((x) => x.status === 'todo' && !x.staffId).length;
   return (
     <Card
+      tour="job-tasks"
       title={t('Công đoạn')}
       actions={
         open &&
@@ -830,7 +831,7 @@ function PeopleDialog({ job: j, line, onClose, onDone }: DlgProps & { line: JobL
 function Money({ job: j }: { job: JobDto }) {
   const can = useApp((s) => s.can);
   return (
-    <Card title={t('Tiền')}>
+    <Card tour="job-money" title={t('Tiền')}>
       <div className="grid grid-cols-2 gap-2 text-sm sm:grid-cols-4">
         <Stat k={t('Tiền hàng')} v={fmtVnd(j.approvedAmount)} />
         <Stat k={t('Giảm giá')} v={fmtVnd(j.discount)} hint={j.discountReason} />

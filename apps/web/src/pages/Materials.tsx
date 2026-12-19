@@ -44,13 +44,14 @@ export default function Materials() {
         subtitle={manage ? `${t('Giá trị tồn kho')}: ${fmtVnd(value)}` : t('Tồn vải, phụ liệu để bán cho khách và lấy cho đơn')}
         actions={
           manage && (
-            <Button onClick={() => setEdit('new')}>
+            <Button data-tour="materials-add" onClick={() => setEdit('new')}>
               <Plus size={16} /> {t('Thêm vải, phụ liệu')}
             </Button>
           )
         }
       />
       {manage && (
+        <div data-tour="materials-tabs">
         <Tabs
           value={tab}
           onChange={setTab}
@@ -59,6 +60,7 @@ export default function Materials() {
             { id: 'moves', label: t('Lịch sử xuất nhập') },
           ]}
         />
+        </div>
       )}
       {tab === 'moves' ? (
         <Card>
@@ -81,7 +83,7 @@ export default function Materials() {
             </select>
             <Switch checked={low} onChange={setLow} label={`${t('Sắp hết hàng')} (${lowCount})`} />
           </div>
-          <Card>
+          <Card tour="materials-list">
             {parts.isLoading ? (
               <Loading />
             ) : !rows.length ? (

@@ -48,7 +48,7 @@ export default function Agenda() {
         title={t('Lịch hẹn')}
         subtitle={t('Hẹn thử và hẹn trả của đơn đang làm trong 7 ngày')}
         actions={
-          <div className="flex gap-1">
+          <div data-tour="agenda-nav" className="flex gap-1">
             <Button variant="outline" size="sm" onClick={() => setFrom(startOfDay(from - days * DAY + DAY / 2))} aria-label={t('Tuần trước')}>
               <ChevronLeft size={16} />
             </Button>
@@ -70,7 +70,7 @@ export default function Agenda() {
               <Items items={late} showDate />
             </Card>
           )}
-          <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-3">
+          <div data-tour="agenda-days" className="grid gap-3 md:grid-cols-2 xl:grid-cols-3">
             {byDay.map(({ s, items }) => (
               <Card key={s} title={new Date(s).toLocaleDateString(loc(), { weekday: 'long', day: '2-digit', month: '2-digit' })}>
                 {items.length ? <Items items={items} /> : <Empty title={t('Không có hẹn')} />}

@@ -10,6 +10,7 @@ import { toast, useApp } from '../lib/store.ts';
 import { Appearance } from '../components/Appearance.tsx';
 import { LegalSummary } from '../components/Terms.tsx';
 import { Button, Card, Field, Input, Loading, PageHeader, Select, Tabs, Textarea } from '../components/ui.tsx';
+import { OnboardingSettingsCard } from '../onboarding/index.ts';
 
 type Tab = 'shop' | 'appearance' | 'account';
 const ALIAS: Record<string, Tab> = { about: 'account' };
@@ -29,9 +30,16 @@ export default function Settings() {
   return (
     <div>
       <PageHeader title={t('Cài đặt')} />
-      <Tabs value={tab} onChange={setTab} items={items} />
+      <div data-tour="settings-tabs">
+        <Tabs value={tab} onChange={setTab} items={items} />
+      </div>
       {tab === 'shop' && <Shop />}
-            {tab === 'appearance' && <Appearance />}
+      {tab === 'appearance' && (
+        <div className="space-y-4">
+          <Appearance />
+          <OnboardingSettingsCard />
+        </div>
+      )}
       {tab === 'account' && (
         <div className="grid items-start gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]">
           <Account />
@@ -72,12 +80,12 @@ function Shop() {
     <div>
       <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
         <p className="text-sm text-slate-500">{t('Hiện trên giao diện, biên nhận và phiếu giao hàng.')}</p>
-        <Button onClick={save} loading={busy} disabled={!dirty}>
+        <Button data-tour="settings-save" onClick={save} loading={busy} disabled={!dirty}>
           {dirty ? t('Lưu thay đổi') : t('Đã lưu')}
         </Button>
       </div>
       <div className="grid items-start gap-4 xl:grid-cols-2">
-        <Card title={t('Thông tin tiệm')}>
+        <Card tour="settings-shop" title={t('Thông tin tiệm')}>
           <div className="grid gap-3 sm:grid-cols-2">
             <Field label={t('Tên tiệm')} className="sm:col-span-2">
               <Input value={f.name} onChange={(e) => setF({ ...f, name: e.target.value })} />
@@ -93,7 +101,7 @@ function Shop() {
             </Field>
           </div>
         </Card>
-        <Card title={t('Quy định nhận đơn')}>
+        <Card tour="settings-rules" title={t('Quy định nhận đơn')}>
           <div className="grid gap-3 sm:grid-cols-3">
             <Field label={t('Cọc tối thiểu (%)')} hint={t('Nhắc khi tiền cọc thấp hơn mức này.')}>
               <Input type="number" min={0} max={100} value={f.minDepositPct} onChange={(e) => setF({ ...f, minDepositPct: Math.min(100, num(e.target.value)) })} />
@@ -109,7 +117,7 @@ function Shop() {
             </Field>
           </div>
         </Card>
-        <Card title={t('Tài khoản nhận chuyển khoản')}>
+        <Card tour="settings-bank" title={t('Tài khoản nhận chuyển khoản')}>
           <p className="mb-3 text-sm text-slate-500">{t('Khi khách chuyển khoản, màn thu tiền hiện mã VietQR đúng số tiền. Mã tạo ngay trên máy, không cần mạng.')}</p>
           <div className="grid gap-3 sm:grid-cols-2">
             <Field label={t('Ngân hàng')}>

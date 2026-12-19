@@ -33,8 +33,8 @@ export default function Staff() {
 
   return (
     <div>
-      <PageHeader title={t('Nhân viên')} actions={<Button onClick={() => setEdit('new')}>{t('+ Thêm nhân viên')}</Button>} />
-      <Card>
+      <PageHeader title={t('Nhân viên')} actions={<Button data-tour="staff-add" onClick={() => setEdit('new')}>{t('+ Thêm nhân viên')}</Button>} />
+      <Card tour="staff-list">
         <p className="mb-3 text-sm text-slate-500">
           {t(
             'Thợ may được giao công đoạn và nhận tiền công theo công đoạn. Quản lý, thu ngân, thủ kho cũng khai ở đây để lưu số điện thoại, lương cứng. Tài khoản đăng nhập không bắt buộc: chỉ tạo khi người đó cần dùng phần mềm. Người nghỉ việc thì bỏ chọn Đang làm, lịch sử vẫn giữ.',

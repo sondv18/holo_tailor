@@ -203,15 +203,17 @@ export default function JobNew() {
             <label className="flex items-center gap-2 text-sm">
               <input type="checkbox" checked={autoPrint} onChange={(e) => setPrint(e.target.checked)} /> {t('In biên nhận')}
             </label>
-            <Button onClick={() => void save()} loading={busy === 'save'} disabled={!valid}>
+            <Button data-tour="intake-save" onClick={() => void save()} loading={busy === 'save'} disabled={!valid}>
               {t('Lưu đơn')}
             </Button>
           </>
         }
       />
-      <Tabs value={kind} onChange={switchKind} items={JOB_KINDS.map((k) => ({ id: k, label: t(JOB_KIND_LABELS[k]) }))} />
+      <div data-tour="intake-kind">
+        <Tabs value={kind} onChange={switchKind} items={JOB_KINDS.map((k) => ({ id: k, label: t(JOB_KIND_LABELS[k]) }))} />
+      </div>
       <div className="grid items-start gap-4 xl:grid-cols-2">
-        <Card title={t('Khách hàng')}>
+        <Card tour="intake-customer" title={t('Khách hàng')}>
           <div className="grid gap-3 sm:grid-cols-2">
             <Field label={t('Số điện thoại')}>
               <Input value={c.phone} onChange={(e) => setC({ id: null, name: c.name, phone: e.target.value })} inputMode="tel" autoFocus />
@@ -242,7 +244,7 @@ export default function JobNew() {
           {c.id && <p className="mt-2 text-xs text-emerald-700">{t('Khách cũ: đơn và số đo gắn vào hồ sơ có sẵn.')}</p>}
         </Card>
 
-        <Card title={t('Hẹn thử, hẹn trả, cọc')}>
+        <Card tour="intake-promise" title={t('Hẹn thử, hẹn trả, cọc')}>
           <div className="grid gap-3 sm:grid-cols-2">
             {kind !== 'alter' && (
               <Field label={t('Hẹn thử lần 1')}>
@@ -300,6 +302,7 @@ export default function JobNew() {
       </div>
 
       <Card
+        tour="intake-lines"
         title={kind === 'alter' ? t('Hạng mục sửa') : t('Sản phẩm')}
         actions={
           <Button size="sm" variant="secondary" onClick={() => setRows([...rows, emptyRow()])}>
@@ -447,7 +450,7 @@ export default function JobNew() {
 
       <div className="grid items-start gap-4 xl:grid-cols-2">
         {kind === 'tailor' && (
-          <Card title={t('Số đo')}>
+          <Card tour="intake-measures" title={t('Số đo')}>
             {!neededKinds.length ? (
               <p className="text-sm text-slate-500">{t('Chọn mẫu áo, quần, váy, áo dài hoặc vest để nhập số đo.')}</p>
             ) : (
@@ -492,7 +495,7 @@ export default function JobNew() {
             )}
           </Card>
         )}
-        <Card title={t('Yêu cầu, ảnh mẫu')}>
+        <Card tour="intake-notes" title={t('Yêu cầu, ảnh mẫu')}>
           <div className="space-y-3">
             <Field label={t('Yêu cầu chung cho thợ')}>
               <Textarea rows={2} value={request} onChange={(e) => setRequest(e.target.value)} />

@@ -50,14 +50,16 @@ export default function Catalog() {
         subtitle={t('Giá cho khách và tiền công thợ theo công đoạn mỗi sản phẩm')}
         actions={
           manage && (
-            <Button onClick={() => setEdit('new')}>
+            <Button data-tour="catalog-add" onClick={() => setEdit('new')}>
               <Plus size={16} /> {tab === 'alter' ? t('Thêm hạng mục sửa') : t('Thêm mẫu may')}
             </Button>
           )
         }
       />
+      <div data-tour="catalog-tabs">
       <Tabs value={tab} onChange={setTab} items={(['tailor', 'alter'] as const).map((k) => ({ id: k, label: t(SERVICE_KIND_LABELS[k]) }))} />
-      <Card>
+      </div>
+      <Card tour="catalog-list">
         {!q.data ? (
           <Loading />
         ) : (

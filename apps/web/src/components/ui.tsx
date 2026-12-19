@@ -66,9 +66,9 @@ export function Field({ label, children, hint, className }: { label: ReactNode; 
   );
 }
 
-export function Card({ children, className, title, actions }: { children: ReactNode; className?: string; title?: ReactNode; actions?: ReactNode }) {
+export function Card({ children, className, title, actions, tour }: { children: ReactNode; className?: string; title?: ReactNode; actions?: ReactNode; tour?: string }) {
   return (
-    <section className={cx('rounded-xl border border-slate-200 bg-white shadow-sm', className)}>
+    <section data-tour={tour} className={cx('rounded-xl border border-slate-200 bg-white shadow-sm', className)}>
       {(title || actions) && (
         <header className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 px-4 py-3">
           <h2 className="font-semibold text-slate-900">{title}</h2>

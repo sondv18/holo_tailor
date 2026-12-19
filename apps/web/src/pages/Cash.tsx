@@ -35,13 +35,13 @@ export default function Cash() {
         actions={
           <>
             <Input type="date" value={day ?? b?.day ?? ''} onChange={(e) => setDay(e.target.value || null)} className="w-44!" />
-            <Button variant="outline" onClick={() => setEntry('in')}>
+            <Button data-tour="cash-entry" variant="outline" onClick={() => setEntry('in')}>
               <Plus size={16} /> {t('Phiếu thu')}
             </Button>
             <Button variant="outline" onClick={() => setEntry('out')}>
               <Minus size={16} /> {t('Phiếu chi')}
             </Button>
-            <Button onClick={() => setCount(true)} disabled={!b}>
+            <Button data-tour="cash-count" onClick={() => setCount(true)} disabled={!b}>
               <Calculator size={16} /> {t('Kiểm két')}
             </Button>
           </>
@@ -51,7 +51,7 @@ export default function Cash() {
         <Loading />
       ) : (
         <div className="grid gap-4 lg:grid-cols-[360px_1fr]">
-          <Card title={t('Sổ quỹ tiền mặt')}>
+          <Card tour="cash-book" title={t('Sổ quỹ tiền mặt')}>
             <dl className="space-y-2 text-sm tabular">
               <Row label={b.openingFrom ? t('Tồn đầu (kiểm két {day})', { day: b.openingFrom }) : t('Tồn đầu')} value={fmtVnd(b.opening)} />
               <Row label={t('Tiền mặt từ phiếu')} value={`+${fmtVnd(b.ticketCash)}`} />

@@ -30,7 +30,7 @@ export default function Board() {
       {list.isLoading ? (
         <Loading />
       ) : (
-        <div className="flex gap-3 overflow-x-auto pb-2">
+        <div data-tour="board-columns" className="flex gap-3 overflow-x-auto pb-2">
           {OPEN_STATUSES.map((s) => {
             const rows = by.get(s) ?? [];
             return (

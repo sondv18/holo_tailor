@@ -37,16 +37,16 @@ export default function Customers() {
         title={t('Khách hàng')}
         subtitle={t('Khách tự lưu khi nhận đơn. Mở khách để xem số đo, lịch sử đơn, tổng chi tiêu.')}
         actions={
-          <Button onClick={() => setOpen('new')}>
+          <Button data-tour="customers-add" onClick={() => setOpen('new')}>
             <Plus size={16} /> {t('Thêm khách')}
           </Button>
         }
       />
-      <div className="relative mb-4 max-w-md">
+      <div data-tour="customers-search" className="relative mb-4 max-w-md">
         <Search size={16} className="absolute left-3 top-3 text-slate-400" />
         <Input value={q} onChange={(e) => setQ(e.target.value)} placeholder={t('Tìm số điện thoại hoặc tên')} className="pl-9" inputMode="search" />
       </div>
-      <Card>
+      <Card tour="customers-list">
         {!list.data ? (
           <Loading />
         ) : list.data.length === 0 ? (
@@ -241,7 +241,7 @@ function Measures({ customerId, list }: { customerId: string; list: CustomerDeta
   const [edit, setEdit] = useState<MeasureKind | null>(null);
   const [hist, setHist] = useState<MeasureKind | null>(null);
   return (
-    <div>
+    <div data-tour="customer-measures">
       <h4 className="mb-2 text-sm font-semibold text-slate-500">{t('Số đo')}</h4>
       <div className="space-y-3">
         {MEASURE_KINDS.map((k) => {

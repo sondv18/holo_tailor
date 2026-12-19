@@ -68,14 +68,14 @@ export default function Jobs() {
               </Button>
             )}
             {can('job.create') && (
-              <Button onClick={() => nav('/jobs/new')}>
+              <Button data-tour="jobs-new" onClick={() => nav('/jobs/new')}>
                 <Plus size={16} /> {t('Nhận đơn')}
               </Button>
             )}
           </>
         }
       />
-      <div className="flex flex-wrap gap-1.5">
+      <div data-tour="jobs-filters" className="flex flex-wrap gap-1.5">
         {filters.map((f) => (
           <button
             key={f}
@@ -92,7 +92,7 @@ export default function Jobs() {
         ))}
       </div>
       <div className="flex flex-wrap gap-2">
-        <div className="relative min-w-64 flex-1">
+        <div data-tour="jobs-search" className="relative min-w-64 flex-1">
           <Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
           <Input className="pl-9" placeholder={t('Mã đơn, tên, số điện thoại, đơn vị…')} value={q} onChange={(e) => setQ(e.target.value)} autoFocus />
         </div>
@@ -115,7 +115,7 @@ export default function Jobs() {
           </Select>
         )}
       </div>
-      <Card>
+      <Card tour="jobs-list">
         {list.isLoading ? (
           <Loading />
         ) : !list.data?.length ? (

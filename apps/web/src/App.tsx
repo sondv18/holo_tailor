@@ -11,6 +11,7 @@ import { Toasts } from './components/Toasts.tsx';
 import { LoginPage } from './pages/Login.tsx';
 import { useLive } from './lib/live.ts';
 import { SetupPage } from './pages/Setup.tsx';
+import { OnboardingProvider } from './onboarding/index.ts';
 
 const Dashboard = lazy(() => import('./pages/Dashboard.tsx'));
 const Jobs = lazy(() => import('./pages/Jobs.tsx'));
@@ -26,6 +27,7 @@ const Cash = lazy(() => import('./pages/Cash.tsx'));
 const Payroll = lazy(() => import('./pages/Payroll.tsx'));
 const PrintJob = lazy(() => import('./print/PrintJob.tsx'));
 const Settings = lazy(() => import('./pages/Settings.tsx'));
+const Guide = lazy(() => import('./onboarding/components.tsx'));
 
 type Boot = 'loading' | 'setup' | 'login' | 'ready' | 'offline';
 
@@ -99,17 +101,19 @@ export function App() {
   // Trang in (biên nhận, phiếu cho thợ, phiếu giao hàng): không menu
   if (loc.pathname.startsWith('/print/'))
     return (
-      <Suspense fallback={null}>
-        <Routes>
-          <Route path="/print/job/:id" element={<PrintJob />} />
-        </Routes>
-      </Suspense>
+      <OnboardingProvider>
+        <Suspense fallback={null}>
+          <Routes>
+            <Route path="/print/job/:id" element={<PrintJob />} />
+          </Routes>
+        </Suspense>
+      </OnboardingProvider>
     );
 
   // Thợ may vào thẳng Bảng việc; tiếp khách vào Đơn may; ai không xem đơn thì vào Tổng quan
   const home = !can('job.view') ? '/dashboard' : me.role === 'tailor' ? '/board' : '/jobs';
   return (
-    <>
+    <OnboardingProvider>
       <Live />
       <Layout>
         <Suspense fallback={<Loading />}>
@@ -129,12 +133,13 @@ export function App() {
             <Route path="/payroll" element={<Payroll />} />
             <Route path="/reports" element={<Navigate to="/dashboard" replace />} />
             <Route path="/settings" element={<Settings />} />
+            <Route path="/guide" element={<Guide />} />
             <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>
         </Suspense>
       </Layout>
       <Toasts />
-    </>
+    </OnboardingProvider>
   );
 }
 
