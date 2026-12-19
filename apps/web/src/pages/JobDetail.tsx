@@ -413,11 +413,11 @@ function Lines({ job: j, onChange }: { job: JobDto; onChange: (r: JobDto | undef
                         {l.style && ` · ${l.style}`}
                         {l.kind === 'garment' && l.fabricSource !== 'none' && ` · ${t(FABRIC_SOURCE_LABELS[l.fabricSource])}${l.fabricNote ? `: ${l.fabricNote}` : ''}${l.fabricMeters ? ` (${fmtNum(l.fabricMeters)} m)` : ''}`}
                         {l.forLineId && ` · ${t('cho {name}', { name: nameOf(l.forLineId) ?? '' })}`}
-                        {l.kind === 'material' && l.state === 'approved' && ` · ${t('Đã xuất {a}/{b}', { a: l.issuedQty, b: l.qty })}`}
+                        {l.kind === 'material' && l.state === 'approved' && ` · ${t('Đã xuất {a}/{b}', { a: fmtNum(l.issuedQty), b: fmtNum(l.qty) })}`}
                         {l.deliveredQty > 0 && l.kind !== 'material' && ` · ${t('Đã giao {a}/{b}', { a: l.deliveredQty, b: l.qty })}`}
                       </div>
                     </td>
-                    <td className="py-1.5 pr-2 text-right">{l.qty}</td>
+                    <td className="py-1.5 pr-2 text-right">{fmtNum(l.qty)}</td>
                     <td className="py-1.5 pr-2 text-right font-semibold">{fmtVnd(l.amount)}</td>
                     <td className="py-1.5 pr-2">
                       <Badge color={LINE_STATE[l.state].color}>{t(LINE_STATE[l.state].label)}</Badge>
@@ -558,7 +558,7 @@ function Tasks({ job: j, onChange }: { job: JobDto; onChange: (r: JobDto | undef
                           {showMoney && <td className="py-1.5 pr-2 text-right whitespace-nowrap text-slate-500">{fmtVnd(x.amount)}</td>}
                           <td className="py-1.5 pr-2">
                             {open && x.status === 'todo' && can('job.assign') ? (
-                              <Select className="h-8 max-w-40" value={x.staffId ?? ''} onChange={(e) => e.target.value && void assign(x, e.target.value)}>
+                              <Select className="h-8 min-w-28 max-w-40" value={x.staffId ?? ''} onChange={(e) => e.target.value && void assign(x, e.target.value)}>
                                 <option value="">{t('Chưa giao')}</option>
                                 {tailors.map((s) => (
                                   <option key={s.id} value={s.id}>
@@ -684,7 +684,7 @@ function AddTaskDialog({ job: j, tailors, onClose, onDone }: DlgProps & { tailor
           <Select value={f.lineId} onChange={(e) => setF({ ...f, lineId: e.target.value })}>
             {lines.map((l) => (
               <option key={l.id} value={l.id}>
-                {l.name} × {l.qty}
+                {l.name} × {fmtNum(l.qty)}
               </option>
             ))}
           </Select>
@@ -1232,7 +1232,7 @@ function ApproveDialog({ job: j, onClose, onDone }: DlgProps) {
           <li key={l.id} className="flex items-center gap-3 text-sm">
             <label className="flex flex-1 items-center gap-2">
               <input type="checkbox" checked={!!yes[l.id]} onChange={(e) => setYes({ ...yes, [l.id]: e.target.checked })} />
-              {l.name} × {l.qty}
+              {l.name} × {fmtNum(l.qty)}
             </label>
             <span className="font-semibold">{fmtVnd(l.amount)}</span>
           </li>
