@@ -36,7 +36,7 @@ import {
 } from '@tailor/shared';
 import { api } from '../lib/api.ts';
 import { t } from '../lib/i18n.ts';
-import { fmtDateTime, fmtVnd, fromLocal, loc, toLocal } from '../lib/format.ts';
+import { fmtDateTime, fmtNum, fmtVnd, fromLocal, loc, toLocal } from '../lib/format.ts';
 import { useApp } from '../lib/store.ts';
 import { useAct } from '../lib/act.ts';
 import { newKey } from '../lib/live.ts';
@@ -411,7 +411,7 @@ function Lines({ job: j, onChange }: { job: JobDto; onChange: (r: JobDto | undef
                       <div className="text-xs text-slate-500">
                         {t(LINE_KIND_LABELS[l.kind])}
                         {l.style && ` · ${l.style}`}
-                        {l.kind === 'garment' && l.fabricSource !== 'none' && ` · ${t(FABRIC_SOURCE_LABELS[l.fabricSource])}${l.fabricNote ? `: ${l.fabricNote}` : ''}${l.fabricMeters ? ` (${l.fabricMeters} m)` : ''}`}
+                        {l.kind === 'garment' && l.fabricSource !== 'none' && ` · ${t(FABRIC_SOURCE_LABELS[l.fabricSource])}${l.fabricNote ? `: ${l.fabricNote}` : ''}${l.fabricMeters ? ` (${fmtNum(l.fabricMeters)} m)` : ''}`}
                         {l.forLineId && ` · ${t('cho {name}', { name: nameOf(l.forLineId) ?? '' })}`}
                         {l.kind === 'material' && l.state === 'approved' && ` · ${t('Đã xuất {a}/{b}', { a: l.issuedQty, b: l.qty })}`}
                         {l.deliveredQty > 0 && l.kind !== 'material' && ` · ${t('Đã giao {a}/{b}', { a: l.deliveredQty, b: l.qty })}`}
@@ -1269,7 +1269,7 @@ function PayLines({ value, onChange, total }: { value: { method: PayMethod; amou
       </div>
       {value.map((p, k) => (
         <div key={k} className="flex items-center gap-2">
-          <Select className="w-40" value={p.method} onChange={(e) => onChange(value.map((x, i) => (i === k ? { ...x, method: e.target.value as PayMethod } : x)))}>
+          <Select className="w-40!" value={p.method} onChange={(e) => onChange(value.map((x, i) => (i === k ? { ...x, method: e.target.value as PayMethod } : x)))}>
             {PAY_METHODS.map((m) => (
               <option key={m} value={m}>
                 {t(PAY_METHOD_LABELS[m])}
@@ -1361,7 +1361,7 @@ function HandoverDialog({ job: j, onClose, onDone }: DlgProps) {
               <span className="flex-1">
                 {l.name} <span className="text-slate-500">({t('còn {n}', { n: l.qty - l.deliveredQty })})</span>
               </span>
-              <Input className="w-24" type="number" min={0} max={l.qty - l.deliveredQty} value={qty[l.id] ?? 0} onChange={(e) => setQty({ ...qty, [l.id]: Math.max(0, Math.min(l.qty - l.deliveredQty, Math.round(Number(e.target.value) || 0))) })} />
+              <Input className="w-24!" type="number" min={0} max={l.qty - l.deliveredQty} value={qty[l.id] ?? 0} onChange={(e) => setQty({ ...qty, [l.id]: Math.max(0, Math.min(l.qty - l.deliveredQty, Math.round(Number(e.target.value) || 0))) })} />
             </div>
           ))
         )}

@@ -25,7 +25,7 @@ export default function Board() {
       <PageHeader
         title={t('Bảng việc')}
         subtitle={t('Đơn đang làm theo từng bước; thẻ đỏ là quá hẹn trả, chữ cam là quá hẹn thử')}
-        actions={can('job.assign') ? <Switch checked={mine} onChange={setMine} label={t('Chỉ việc của tôi')} /> : undefined}
+        actions={can('job.assign') ? <label className="flex items-center gap-2 text-sm text-slate-600"><Switch checked={mine} onChange={setMine} label={t('Chỉ việc của tôi')} />{t('Chỉ việc của tôi')}</label> : undefined}
       />
       {list.isLoading ? (
         <Loading />

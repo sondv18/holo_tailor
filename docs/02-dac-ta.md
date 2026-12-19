@@ -73,7 +73,7 @@ Ba **loại đơn** (`kind`):
 | BR-12 | Xuất vải, phụ liệu theo dòng đã duyệt của đơn (quyền `material.issue`): không vượt số trên đơn, không vượt tồn (`409 OUT_OF_STOCK`), ghi giá vốn bình quân lúc xuất. Hoàn kho bắt buộc lý do, không vượt số đã xuất |
 | BR-13 | Nhập kho tính **giá vốn bình quân gia quyền** (làm tròn đồng); kiểm kê ghi chênh lệch có lý do. Kiểm tra hoàn thiện (quyền `job.qc`): **đạt** khi mọi công đoạn xong, không còn phát sinh chờ duyệt, vải phụ liệu đã xuất đủ, đơn đồng phục đủ người trong danh sách; **không đạt** bắt buộc ghi lỗi và về Sửa sau thử |
 | BR-22 | **Đồng phục**: bắt buộc tên đơn vị đặt. Danh sách người mặc (tên, cỡ in hoa, ghi chú) theo từng dòng sản phẩm, không nhiều hơn số lượng; thiếu thì cảnh báo, sửa sau được; người đã nhận hàng không xóa được. Phiếu cho thợ in bảng cỡ |
-| BR-23 | **Sửa nhanh** chỉ gồm hạng mục sửa (lên gấu, bóp eo…) tính giá theo món; mỗi hạng mục tạo một công đoạn Sửa theo đơn giá công của hạng mục |
+| BR-23 | **Sửa nhanh** chỉ gồm hạng mục sửa (lên gấu, bóp eo…) tính giá theo món; mỗi hạng mục tạo một công đoạn Sửa đồ theo đơn giá công của hạng mục |
 
 ### 2.5. Giao hàng, tiền
 
@@ -87,7 +87,7 @@ Ba **loại đơn** (`kind`):
 
 | Mã | Quy tắc |
 |---|---|
-| TC-01 | Mẫu may trong bảng giá khai **đơn giá công từng công đoạn** (cắt, may, vắt sổ, đính cúc, là; hạng mục sửa: Sửa). Dòng được duyệt tự tạo công đoạn có đơn giá > 0 với số lượng bằng số sản phẩm; sản phẩm tự nhập có một công đoạn May đơn giá 0. Quản lý giao công đoạn cho thợ; thợ chỉ báo xong việc của mình, việc chưa giao thì nhận về mình |
+| TC-01 | Mẫu may trong bảng giá khai **đơn giá công từng công đoạn** (cắt, may, vắt sổ, đính cúc, là; hạng mục sửa: Sửa đồ). Dòng được duyệt tự tạo công đoạn có đơn giá > 0 với số lượng bằng số sản phẩm; sản phẩm tự nhập có một công đoạn May đơn giá 0. Quản lý giao công đoạn cho thợ; thợ chỉ báo xong việc của mình, việc chưa giao thì nhận về mình |
 | TC-02 | Tiền công = đơn giá × số lượng, ghi **lúc báo xong**, tính vào ngày báo xong. Gửi lại cùng `clientKey` không ghi hai lần. Bỏ báo xong cần quyền `job.assign` và lý do, trừ tiền công khỏi kỳ |
 | TC-03 | Làm dần (đồng phục): báo xong một phần số lượng thì phần còn lại tách thành công đoạn mới chưa làm |
 | TC-04 | Thưởng, phạt, tạm ứng nhập theo ngày; lương cứng khai trong hồ sơ nhân viên, chia theo số ngày của kỳ |

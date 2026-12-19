@@ -7,7 +7,7 @@ import { Download, Printer } from 'lucide-react';
 import { JOB_KINDS, JOB_KIND_LABELS, JOB_STATUS_LABELS, OPEN_STATUSES, PAY_METHOD_LABELS, PAY_METHODS, ROLE_LABELS, STAGES, STAGE_LABELS, type JobListItemDto, type JobStatus, type ReportDto, type ShopDto } from '@tailor/shared';
 import { api, download, errMsg } from '../lib/api.ts';
 import { t } from '../lib/i18n.ts';
-import { fmtNum, fmtVnd } from '../lib/format.ts';
+import { fmtDate, fmtNum, fmtVnd } from '../lib/format.ts';
 import { toast, useApp } from '../lib/store.ts';
 import { PeriodPicker, presets, type Period } from '../components/PeriodPicker.tsx';
 import { Button, Card, Loading, PageHeader, cx } from '../components/ui.tsx';
@@ -311,7 +311,7 @@ function DayBars({ data: raw, from, to }: { data: ReportDto['byDay']; from: stri
   return (
     <div>
       <div className="mb-2 h-5 text-sm text-slate-600">
-        {h ? `${h.day} · ${fmtVnd(h.revenue)} · ${t('nhận {a} máy, trả {b} máy', { a: h.received, b: h.delivered })}` : t('Rê chuột vào cột để xem số liệu')}
+        {h ? `${fmtDate(h.day)} · ${fmtVnd(h.revenue)} · ${t('nhận {a} đơn, trả {b} đơn', { a: h.received, b: h.delivered })}` : t('Rê chuột vào cột để xem số liệu')}
       </div>
       <div className="flex h-40 items-end gap-[2px] border-b border-slate-200" onMouseLeave={() => setHover(null)}>
         {data.map((d, i) => (
@@ -321,8 +321,8 @@ function DayBars({ data: raw, from, to }: { data: ReportDto['byDay']; from: stri
         ))}
       </div>
       <div className="mt-1 flex justify-between text-xs text-slate-400">
-        <span>{data[0]!.day}</span>
-        {data.length > 1 && <span>{data[data.length - 1]!.day}</span>}
+        <span>{fmtDate(data[0]!.day)}</span>
+        {data.length > 1 && <span>{fmtDate(data[data.length - 1]!.day)}</span>}
       </div>
     </div>
   );

@@ -270,7 +270,7 @@ export default function JobNew() {
               <Field label={t('Đặt cọc')} hint={minDeposit > 0 ? t('Cọc tối thiểu {a}', { a: fmtVnd(minDeposit) }) : undefined}>
                 <div className="flex gap-2">
                   <Input type="number" min={0} step={10000} value={deposit.amount || ''} onChange={(e) => setDeposit({ ...deposit, amount: Math.max(0, Number(e.target.value) || 0) })} />
-                  <Select className="w-36" value={deposit.method} onChange={(e) => setDeposit({ ...deposit, method: e.target.value as PayMethod })}>
+                  <Select className="w-36!" value={deposit.method} onChange={(e) => setDeposit({ ...deposit, method: e.target.value as PayMethod })}>
                     {PAY_METHODS.map((m) => (
                       <option key={m} value={m}>
                         {t(PAY_METHOD_LABELS[m])}
@@ -435,7 +435,7 @@ export default function JobNew() {
                     </option>
                   ))}
                 </Select>
-                <Input className="w-24" type="number" min={1} value={n.qty} onChange={(e) => setNotions(notions.map((x, i) => (i === k ? { ...x, qty: Math.max(0.01, Number(e.target.value) || 1) } : x)))} />
+                <Input className="w-24!" type="number" min={1} value={n.qty} onChange={(e) => setNotions(notions.map((x, i) => (i === k ? { ...x, qty: Math.max(0.01, Number(e.target.value) || 1) } : x)))} />
                 <Button size="sm" variant="ghost" onClick={() => setNotions(notions.filter((_, i) => i !== k))} aria-label={t('Bỏ dòng')}>
                   <Trash2 size={16} />
                 </Button>

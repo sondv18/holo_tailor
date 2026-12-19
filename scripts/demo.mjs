@@ -40,7 +40,7 @@ if (st.setup) {
   process.exit(1);
 }
 const acc = { owner: process.env.TL_DEMO_OWNER_PASSWORD || pw(), quanly: pw(), tiepkhach: pw(), tho_an: pw(), tho_binh: pw(), thukho: pw() };
-const r = await fetch(`${base}/api/v1/setup`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ fullName: 'Chủ tiệm', username: 'owner', password: acc.owner }) });
+const r = await fetch(`${base}/api/v1/setup`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ fullName: 'Nguyễn Hồng Ân', username: 'owner', password: acc.owner }) });
 if (!r.ok) throw new Error(`setup ${r.status} ${await r.text()}`);
 fs.writeFileSync(outFile, `Tài khoản dữ liệu mẫu HOLO Tailor (${base}) - chỉ dùng thử\n` + Object.entries(acc).map(([u, p]) => `${u}\t${p}`).join('\n') + '\n');
 

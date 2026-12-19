@@ -32,7 +32,7 @@ export const STAGE_LABELS: Record<Stage, string> = {
   overlock: 'Vắt sổ',
   button: 'Đính cúc',
   press: 'Là',
-  alter: 'Sửa',
+  alter: 'Sửa đồ',
 };
 /** Công đoạn của hàng may đo (sửa nhanh chỉ có công đoạn Sửa). */
 export const TAILOR_STAGES: Stage[] = ['cut', 'sew', 'overlock', 'button', 'press'];

@@ -96,7 +96,7 @@ export default function Jobs() {
           <Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
           <Input className="pl-9" placeholder={t('Mã đơn, tên, số điện thoại, đơn vị…')} value={q} onChange={(e) => setQ(e.target.value)} autoFocus />
         </div>
-        <Select className="w-40" value={kind} onChange={(e) => setKind(e.target.value as JobKind | '')}>
+        <Select className="w-40!" value={kind} onChange={(e) => setKind(e.target.value as JobKind | '')}>
           <option value="">{t('Mọi loại đơn')}</option>
           {JOB_KINDS.map((k) => (
             <option key={k} value={k}>
@@ -105,7 +105,7 @@ export default function Jobs() {
           ))}
         </Select>
         {can('job.assign') && tailors.length > 0 && (
-          <Select className="w-44" value={staffId} onChange={(e) => setStaffId(e.target.value)}>
+          <Select className="w-44!" value={staffId} onChange={(e) => setStaffId(e.target.value)}>
             <option value="">{t('Mọi thợ may')}</option>
             {tailors.map((s) => (
               <option key={s.id} value={s.id}>
