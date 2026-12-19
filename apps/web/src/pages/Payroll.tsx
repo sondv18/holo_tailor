@@ -6,7 +6,7 @@ import { Download, Lock, Plus, Printer, Trash2, Unlock } from 'lucide-react';
 import { PAYROLL_KIND_LABELS, PAYROLL_KINDS, STAGE_LABELS, type PayrollDto, type PayrollKind, type PayrollPeriodDto, type StaffDto } from '@tailor/shared';
 import { api, download, errMsg } from '../lib/api.ts';
 import { t } from '../lib/i18n.ts';
-import { fmtDateTime, fmtVnd, todayIso } from '../lib/format.ts';
+import { fmtDate, fmtDateTime, fmtVnd, todayIso } from '../lib/format.ts';
 import { toast, useApp } from '../lib/store.ts';
 import { PeriodPicker, monthPeriod, type Period } from '../components/PeriodPicker.tsx';
 import { Badge, Button, Card, Empty, Field, Input, Loading, Modal, PageHeader, Select, cx } from '../components/ui.tsx';
@@ -81,7 +81,7 @@ export default function Payroll() {
         <PeriodPicker value={p} onChange={setP} />
       </div>
       <div className="mb-3 hidden text-sm print:block">
-        {t('Kỳ')} {p.from} → {p.to}
+        {t('Kỳ')} {fmtDate(p.from)} → {fmtDate(p.to)}
       </div>
       {q.error ? (
         <Card>
@@ -166,7 +166,7 @@ export default function Payroll() {
                   <tbody className="divide-y divide-slate-100 text-right">
                     {d.tasks.map((x) => (
                       <tr key={x.id}>
-                        <td className="whitespace-nowrap py-1 pr-3 text-left text-slate-500">{x.day}</td>
+                        <td className="whitespace-nowrap py-1 pr-3 text-left text-slate-500">{fmtDate(x.day)}</td>
                         <td className="pr-3 text-left">{d.rows.find((r) => r.staffId === x.staffId)?.name ?? ''}</td>
                         <td className="whitespace-nowrap pr-3 text-left">{x.jobCode}</td>
                         <td className="pr-3 text-left">{x.lineName}</td>
@@ -192,7 +192,7 @@ export default function Payroll() {
                 <tbody className="divide-y divide-slate-100">
                   {d.items.map((i) => (
                     <tr key={i.id}>
-                      <td className="whitespace-nowrap py-1.5 pr-3 text-slate-500">{i.day}</td>
+                      <td className="whitespace-nowrap py-1.5 pr-3 text-slate-500">{fmtDate(i.day)}</td>
                       <td className="pr-3 font-medium">{i.staffName}</td>
                       <td className="pr-3">
                         <Badge color={i.kind === 'penalty' || i.kind === 'advance' ? 'red' : 'emerald'}>{t(PAYROLL_KIND_LABELS[i.kind])}</Badge>
