@@ -118,7 +118,7 @@ export const EN: Record<string, string> = {
   'Quản lý': 'Manager',
   'Thợ': 'Tailor',
 
-  // Giai đoạn 1: xoay tua, phiếu
+  // Cài đặt, nhân viên, lịch sử
   'Mã QR': 'QR code',
   'Nhóm': 'Group',
   'Số tiền (đồng)': 'Amount (VND)',
@@ -286,15 +286,7 @@ export const EN: Record<string, string> = {
   'Lưu thay đổi': 'Save changes',
   'Đổi mật khẩu · {name}': 'Change password · {name}',
 
-  // Gộp xoay tua
-
-  // Kéo thả xoay tua
-
-  // Báo thiếu thợ
-
-  // Phiếu gọn
-
-  // Nhiều dịch vụ
+  // Bật tắt, bộ lọc
   'Đã bật {name}': '{name} turned on',
   'Tất cả': 'All',
 
