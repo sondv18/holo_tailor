@@ -17,7 +17,7 @@ using System.Windows.Forms;
 
 [assembly: AssemblyTitle("HOLO Tailor")]
 [assembly: AssemblyProduct("HOLO Tailor")]
-[assembly: AssemblyDescription("Quan ly quan cat toc - GPL-3.0-or-later")]
+[assembly: AssemblyDescription("Quan ly tiem may do, sua quan ao, dong phuc - GPL-3.0-or-later")]
 [assembly: AssemblyCopyright("HOLO Tailor contributors - GPL-3.0-or-later")]
 
 namespace TailorHoloAI
