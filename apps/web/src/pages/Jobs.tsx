@@ -7,7 +7,7 @@ import { FileSpreadsheet, Plus, Scissors, Search } from 'lucide-react';
 import { JOB_FILTERS, JOB_KINDS, JOB_KIND_LABELS, type JobFilter, type JobKind, type JobListItemDto, type JobStatus, type StaffDto } from '@tailor/shared';
 import { api, download, errMsg } from '../lib/api.ts';
 import { t } from '../lib/i18n.ts';
-import { fmtDate, fmtDateTime, fmtVnd } from '../lib/format.ts';
+import { fmtDateTime, fmtDay, fmtVnd } from '../lib/format.ts';
 import { toast, useApp } from '../lib/store.ts';
 import { Button, Card, Empty, Input, Loading, PageHeader, Select, cx } from '../components/ui.tsx';
 import { KindBadge, StatusBadge } from '../components/JobBits.tsx';
@@ -181,7 +181,7 @@ export function JobTable({ rows, compact }: { rows: JobListItemDto[]; compact?: 
               )}
               <td className={cx('py-2 pr-3 whitespace-nowrap', j.fittingOverdue && 'font-semibold text-amber-700')}>{j.nextFittingAt ? fmtDateTime(j.nextFittingAt) : '—'}</td>
               <td className={cx('py-2 pr-3 whitespace-nowrap', j.overdue && 'font-semibold text-red-600')}>
-                {j.deliveredAt ? fmtDate(new Date(j.deliveredAt).toISOString()) : j.promisedAt ? fmtDateTime(j.promisedAt) : '—'}
+                {j.deliveredAt ? fmtDay(j.deliveredAt) : j.promisedAt ? fmtDateTime(j.promisedAt) : '—'}
                 {j.overdue && <div className="text-xs">{t('Trễ hẹn')}</div>}
               </td>
               {money && <td className="py-2 pr-3 text-right">{j.due ? fmtVnd(j.due) : '—'}</td>}

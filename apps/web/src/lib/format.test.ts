@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 import { describe, expect, it } from 'vitest';
-import { fmtNum, fmtVnd } from './format.ts';
+import { fmtDay, fmtNum, fmtVnd } from './format.ts';
 
 describe('định dạng số', () => {
   it('tiền bằng 0 không mang dấu âm', () => {
@@ -12,5 +12,13 @@ describe('định dạng số', () => {
     expect(fmtNum(-0)).toBe('0');
     expect(fmtNum(-0.0001)).toBe('0');
     expect(fmtNum(-2)).toMatch(/^[-−]2/);
+  });
+});
+
+describe('ngày của một thời điểm', () => {
+  it('theo giờ máy, dạng dd/mm/yyyy (không phải chuỗi ISO UTC)', () => {
+    expect(fmtDay(new Date(2026, 11, 20, 0, 30).getTime())).toBe('20/12/2026');
+    expect(fmtDay(new Date(2026, 11, 20, 23, 59).getTime())).toBe('20/12/2026');
+    expect(fmtDay(null)).toBe('');
   });
 });

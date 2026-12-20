@@ -17,6 +17,14 @@ export const fmtDate = (iso: string | null | undefined) => {
   return `${d}/${m}/${y}`;
 };
 
+/** Ngày (dd/mm/yyyy) của một thời điểm theo giờ máy, không lệch sang UTC. */
+export const fmtDay = (ms: number | null | undefined) => {
+  if (!ms) return '';
+  const d = new Date(ms);
+  const p = (n: number) => String(n).padStart(2, '0');
+  return `${p(d.getDate())}/${p(d.getMonth() + 1)}/${d.getFullYear()}`;
+};
+
 /** "5 phút trước" */
 export function fmtAgo(ms: number): string {
   const s = Math.round((Date.now() - ms) / 1000);
