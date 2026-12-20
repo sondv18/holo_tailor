@@ -36,7 +36,7 @@ import {
 } from '@tailor/shared';
 import { api } from '../lib/api.ts';
 import { t } from '../lib/i18n.ts';
-import { fmtDateTime, fmtNum, fmtVnd, fromLocal, loc, toLocal } from '../lib/format.ts';
+import { fmtDateTime, fmtNum, fmtVnd, loc } from '../lib/format.ts';
 import { useApp } from '../lib/store.ts';
 import { useAct } from '../lib/act.ts';
 import { newKey } from '../lib/live.ts';
@@ -44,7 +44,7 @@ import { printJob } from '../lib/print.ts';
 import { shrinkImage } from '../lib/image.ts';
 import { QrImage } from '../components/QrImage.tsx';
 import { KindBadge, MeasureGrid, StatusBadge } from '../components/JobBits.tsx';
-import { Badge, Button, Card, Field, Input, Loading, Modal, Select, Textarea, cx } from '../components/ui.tsx';
+import { Badge, Button, Card, cx, DateTimeInput, Field, Input, Loading, Modal, Select, Textarea } from '../components/ui.tsx';
 import { MEASURE_TITLE, parsePeople } from './JobNew.tsx';
 
 const EVENT_LABELS: Record<JobEventKind, string> = {
@@ -1002,7 +1002,7 @@ function FittingDialog({ job: j, onClose, onDone }: DlgProps) {
     >
       <div className="grid gap-3 sm:grid-cols-2">
         <Field label={t('Thời gian thử')}>
-          <Input type="datetime-local" value={toLocal(at)} onChange={(e) => setAt(fromLocal(e.target.value))} autoFocus />
+          <DateTimeInput value={at} onChange={setAt} autoFocus />
         </Field>
         <Field label={t('Ghi chú')}>
           <Input value={note} onChange={(e) => setNote(e.target.value)} />
@@ -1096,7 +1096,7 @@ function FittingResultDialog({ job: j, onClose, onDone }: DlgProps) {
           })}
         {result === 'alter' && (
           <Field label={t('Hẹn thử lần sau (không bắt buộc)')}>
-            <Input type="datetime-local" value={toLocal(next)} onChange={(e) => setNext(fromLocal(e.target.value))} />
+            <DateTimeInput value={next} onChange={setNext} />
           </Field>
         )}
         {result === 'alter' && <p className="text-xs text-slate-500">{t('Đơn chuyển sang Sửa sau thử. Thêm công đoạn Sửa cho thợ ở bảng công đoạn.')}</p>}
@@ -1586,7 +1586,7 @@ function EditDialog({ job: j, onClose, onDone }: DlgProps) {
           </Field>
         )}
         <Field label={t('Hẹn trả')}>
-          <Input type="datetime-local" value={toLocal(f.promisedAt)} onChange={(e) => setF({ ...f, promisedAt: fromLocal(e.target.value) })} />
+          <DateTimeInput value={f.promisedAt} onChange={(v) => setF({ ...f, promisedAt: v })} />
         </Field>
         <Field label={t('Yêu cầu')} className="sm:col-span-2">
           <Textarea rows={2} {...S('request')} />

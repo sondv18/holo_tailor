@@ -32,13 +32,13 @@ import {
 } from '@tailor/shared';
 import { api } from '../lib/api.ts';
 import { t } from '../lib/i18n.ts';
-import { fmtVnd, fromLocal, loc, toLocal } from '../lib/format.ts';
+import { fmtVnd, loc } from '../lib/format.ts';
 import { toast, useApp } from '../lib/store.ts';
 import { useAct } from '../lib/act.ts';
 import { newKey } from '../lib/live.ts';
 import { printJob } from '../lib/print.ts';
 import { shrinkImage } from '../lib/image.ts';
-import { Button, Card, Field, Input, PageHeader, Select, Tabs, Textarea } from '../components/ui.tsx';
+import { Button, Card, DateTimeInput, Field, Input, PageHeader, Select, Tabs, Textarea } from '../components/ui.tsx';
 import { MeasureGrid } from '../components/JobBits.tsx';
 
 interface Row {
@@ -248,7 +248,7 @@ export default function JobNew() {
           <div className="grid gap-3 sm:grid-cols-2">
             {kind !== 'alter' && (
               <Field label={t('Hẹn thử lần 1')}>
-                <Input type="datetime-local" value={toLocal(fittingAt)} onChange={(e) => setFittingAt(fromLocal(e.target.value))} />
+                <DateTimeInput value={fittingAt} onChange={setFittingAt} />
                 <div className="mt-1 flex gap-1">
                   {[3, 5, 7].map((d) => (
                     <Button key={d} size="xs" variant="outline" onClick={() => setFittingAt(atDays(d, 18))}>
@@ -259,7 +259,7 @@ export default function JobNew() {
               </Field>
             )}
             <Field label={t('Hẹn trả')}>
-              <Input type="datetime-local" value={toLocal(promisedAt)} onChange={(e) => setPromisedAt(fromLocal(e.target.value))} />
+              <DateTimeInput value={promisedAt} onChange={setPromisedAt} />
               <div className="mt-1 flex gap-1">
                 {(kind === 'alter' ? [0, 1, 2] : [7, 10, 14]).map((d) => (
                   <Button key={d} size="xs" variant="outline" onClick={() => setPromisedAt(atDays(d))}>

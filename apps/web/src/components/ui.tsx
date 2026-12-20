@@ -3,6 +3,8 @@
 import { forwardRef, useEffect, type ButtonHTMLAttributes, type InputHTMLAttributes, type ReactNode, type SelectHTMLAttributes, type TextareaHTMLAttributes } from 'react';
 import { X } from 'lucide-react';
 import { t } from '../lib/i18n.ts';
+import { fromLocal, toLocal } from '../lib/format.ts';
+import { HOUR_OPTIONS, joinHHMM, minuteOptions, splitHHMM } from '../lib/time24.ts';
 
 export const cx = (...c: (string | false | null | undefined)[]) => c.filter(Boolean).join(' ');
 
@@ -53,6 +55,43 @@ export function Select({ className, children, ...rest }: SelectHTMLAttributes<HT
     <select className={cx('h-10 px-2', FIELD, className)} {...rest}>
       {children}
     </select>
+  );
+}
+
+/** Ô giờ 24h (giờ : phút), thay ô chọn giờ của trình duyệt vì trình duyệt tiếng Việt vẽ kiểu "09:00 SA". */
+export function TimeInput({ value, onChange, step = 5, disabled, className }: { value: string; onChange: (v: string) => void; step?: number; disabled?: boolean; className?: string }) {
+  const { h, m } = splitHHMM(value);
+  return (
+    <div className={cx('flex items-center gap-1', className)}>
+      <select aria-label={t('Giờ')} className={cx('h-10 min-w-0 flex-1 px-2 tabular-nums', FIELD)} disabled={disabled} value={HOUR_OPTIONS[h]} onChange={(e) => onChange(joinHHMM(Number(e.target.value), m))}>
+        {HOUR_OPTIONS.map((o) => (
+          <option key={o} value={o}>
+            {o}
+          </option>
+        ))}
+      </select>
+      <span className="text-slate-500">:</span>
+      <select aria-label={t('Phút')} className={cx('h-10 min-w-0 flex-1 px-2 tabular-nums', FIELD)} disabled={disabled} value={String(m).padStart(2, '0')} onChange={(e) => onChange(joinHHMM(h, Number(e.target.value)))}>
+        {minuteOptions(step, m).map((o) => (
+          <option key={o} value={o}>
+            {o}
+          </option>
+        ))}
+      </select>
+    </div>
+  );
+}
+
+/** Ô ngày + ô giờ 24h, thay ô datetime-local của trình duyệt (trình duyệt tiếng Việt hiện kiểu 12 giờ). Giá trị: mili-giây hoặc null. */
+export function DateTimeInput({ value, onChange, step = 5, autoFocus, defaultTime = '17:00' }: { value: number | null; onChange: (v: number | null) => void; step?: number; autoFocus?: boolean; defaultTime?: string }) {
+  const v = toLocal(value);
+  const day = v.slice(0, 10);
+  const hm = v ? v.slice(11, 16) : defaultTime;
+  return (
+    <div className="flex flex-wrap items-center gap-2">
+      <input type="date" className={cx('h-10 w-44 px-3', FIELD)} value={day} autoFocus={autoFocus} onChange={(e) => onChange(e.target.value ? fromLocal(`${e.target.value}T${hm}`) : null)} />
+      <TimeInput className="w-36" step={step} disabled={!day} value={hm} onChange={(x) => day && onChange(fromLocal(`${day}T${x}`))} />
+    </div>
   );
 }
 
