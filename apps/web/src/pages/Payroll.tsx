@@ -88,7 +88,13 @@ export default function Payroll() {
           <Empty title={errMsg(q.error)} />
         </Card>
       ) : !d ? (
-        <Loading />
+        // Khung data-tour có ngay từ lúc vào màn: bấm ❓ lúc đang tải không bỏ bước của Hướng dẫn
+        <>
+          <div data-tour="payroll-table" className="mb-4 min-h-16">
+            <Loading />
+          </div>
+          <div data-tour="payroll-tasks" className="min-h-16" />
+        </>
       ) : (
         <>
           {d.closed.map((c) => (

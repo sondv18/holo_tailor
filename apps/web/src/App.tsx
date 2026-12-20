@@ -116,7 +116,7 @@ export function App() {
     <OnboardingProvider>
       <Live />
       <Layout>
-        <Suspense fallback={<Loading />}>
+        <Suspense fallback={<PageLoading />}>
           <Routes>
             <Route path="/" element={<Navigate to={home} replace />} />
             <Route path="/dashboard" element={<Dashboard />} />
@@ -147,4 +147,13 @@ export function App() {
 function Live() {
   useLive();
   return null;
+}
+
+/** Màn đang tải mã: ẩn nút ❓ của Hướng dẫn cho tới khi màn vẽ xong (bấm sớm thì Hướng dẫn đo bước trên màn trống, bỏ nhầm bước). */
+function PageLoading() {
+  useEffect(() => {
+    document.body.classList.add('page-loading');
+    return () => document.body.classList.remove('page-loading');
+  }, []);
+  return <Loading />;
 }

@@ -29,8 +29,10 @@ export default function Dashboard() {
     <div className="space-y-4">
       <PageHeader title={shop.data?.name ?? 'HOLO Tailor'} subtitle={`${me.fullName} · ${t(ROLE_LABELS[me.role])}`} />
       <OnboardingChecklist />
-      {view && c && (
-        <div data-tour="dash-status" className="grid grid-cols-2 gap-2 sm:grid-cols-4 lg:grid-cols-8 print:hidden">
+      {view && (
+        <div data-tour="dash-status" className="grid min-h-16 grid-cols-2 gap-2 sm:grid-cols-4 lg:grid-cols-8 print:hidden">
+          {c && (
+            <>
           {OPEN_STATUSES.map((s) => (
             <Link key={s} to={`/jobs?f=${s === 'ready' ? 'ready' : s === 'fitting' ? 'fitting_today' : 'open'}`} className="rounded-xl border border-slate-200 bg-white px-3 py-2 hover:border-brand-300">
               <div className="truncate text-xs text-slate-500">{t(JOB_STATUS_LABELS[s])}</div>
@@ -41,8 +43,11 @@ export default function Dashboard() {
             <div className="truncate text-xs">{t('Trễ hẹn')}</div>
             <div className="text-xl font-bold tabular">{c.overdue}</div>
           </Link>
+            </>
+          )}
         </div>
       )}
+      {view && fitToday.isPending && <div data-tour="dash-fittings" className="min-h-16 print:hidden" />}
       {view && !!fitToday.data?.length && (
         <Card tour="dash-fittings" title={t('Hẹn thử hôm nay')} className="print:hidden">
           <JobTable rows={fitToday.data} compact />
@@ -93,7 +98,13 @@ function ReportSection() {
         {fmtDate(p.from)} → {fmtDate(p.to)}
       </div>
       {!r ? (
-        <Loading />
+        // Khung data-tour có ngay từ lúc vào màn: bấm ❓ lúc đang tải không bỏ bước của Hướng dẫn
+        <div className="space-y-4">
+          <div data-tour="reports-stats" className="min-h-16">
+            <Loading />
+          </div>
+          <div data-tour="reports-profit" className="min-h-16" />
+        </div>
       ) : (
         <div className="space-y-4">
           <div data-tour="reports-stats" className="grid grid-cols-2 gap-3 md:grid-cols-4">

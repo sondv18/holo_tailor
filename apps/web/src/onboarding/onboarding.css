@@ -137,6 +137,10 @@ body.holo-tour-center::after {
 }
 
 /* Nút ❓ nổi: góc dưới phải; điện thoại nhích lên trên thanh điều hướng đáy */
+/* Màn đang tải mã (App.tsx PageLoading): chưa cho bấm ❓ */
+body.page-loading .holo-help-fab {
+  visibility: hidden;
+}
 .holo-help-fab {
   right: 16px;
   bottom: calc(72px + env(safe-area-inset-bottom));
