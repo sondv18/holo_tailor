@@ -33,6 +33,7 @@ import {
 import { api } from '../lib/api.ts';
 import { t } from '../lib/i18n.ts';
 import { fmtVnd, loc } from '../lib/format.ts';
+import { quickAt } from '../lib/promise.ts';
 import { toast, useApp } from '../lib/store.ts';
 import { useAct } from '../lib/act.ts';
 import { newKey } from '../lib/live.ts';
@@ -70,12 +71,7 @@ export const parsePeople = (s: string) =>
       return { name: name!, size, note: rest.join(', ') };
     });
 
-const atDays = (days: number, hour = 17) => {
-  const d = new Date();
-  d.setDate(d.getDate() + days);
-  d.setHours(hour, 0, 0, 0);
-  return d.getTime();
-};
+const atDays = (days: number, hour = 17) => quickAt(Date.now(), days, hour);
 
 export default function JobNew() {
   const nav = useNavigate();
