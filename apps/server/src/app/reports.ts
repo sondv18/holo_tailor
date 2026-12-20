@@ -24,7 +24,7 @@ import type { Row } from '../db/database.ts';
 import { requirePerm } from './perm.ts';
 import { payroll } from './payroll.ts';
 import { statusCounts } from './jobs.ts';
-import { getShop } from './shop.ts';
+import { getShop, shopDay, shopTime } from './shop.ts';
 
 export function report(ctx: AppContext, actor: Actor, from: string, to: string): ReportDto {
   requirePerm(actor, 'report.view');
@@ -250,7 +250,7 @@ export async function jobsXlsx(ctx: AppContext, actor: Actor, list: JobListItemD
   requirePerm(actor, 'job.view');
   const tr = (x: string) => translate(lang, x);
   const wb = new ExcelJS.Workbook();
-  const dt = (ms: number | null) => (ms ? new Date(ms).toISOString().slice(0, 16).replace('T', ' ') : '');
+  const dt = (ms: number | null) => (ms ? shopTime(ctx, ms) : '');
   sheet(
     wb,
     tr('Đơn may'),
@@ -258,7 +258,7 @@ export async function jobsXlsx(ctx: AppContext, actor: Actor, list: JobListItemD
     [tr('Mã đơn'), tr('Ngày nhận'), tr('Loại'), tr('Khách'), tr('Số điện thoại'), tr('Đơn vị'), tr('Sản phẩm'), tr('Trạng thái'), tr('Hẹn thử'), tr('Hẹn trả'), tr('Phải trả'), tr('Đã trả')],
     list.map((j) => [
       j.code,
-      new Date(j.createdAt).toISOString().slice(0, 10),
+      shopDay(ctx, j.createdAt),
       tr(JOB_KIND_LABELS[j.kind]),
       j.customerName,
       j.customerPhone,
