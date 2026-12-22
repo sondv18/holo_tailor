@@ -924,4 +924,7 @@ export const EN: Record<string, string> = {
   'Tên file không hợp lệ': 'Invalid file name',
   'File không tồn tại': 'File does not exist',
   'Tải về': 'Download',
+  'Có phiên bản mới {v}.': 'Version {v} is available.',
+  'Xem và tải về': 'View and download',
+  'Ẩn thông báo phiên bản này': 'Hide this version notice',
 };
