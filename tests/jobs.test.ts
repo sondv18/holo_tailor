@@ -474,7 +474,7 @@ describe('trả hàng, giao từng món, hủy', () => {
     for (const x of j.tasks.filter((x: any) => x.lineId === l1.id)) await ok(thoAn.req('POST', `/jobs/${j.id}/tasks/${x.id}/done`, { clientKey: key() }));
     // 2/4 sản phẩm của đơn 1.400.000 → thu ít nhất 700.000
     expect((await err(cashier.req('POST', `/jobs/${j.id}/handover`, { clientKey: key(), items: [{ lineId: l1.id, qty: 2 }], receiverName: 'Lan', payments: [{ method: 'cash', amount: 500000 }] }))).msg).toContain(
-      '700000',
+      '700.000',
     );
     const h = await ok(cashier.req('POST', `/jobs/${j.id}/handover`, { clientKey: key(), items: [{ lineId: l1.id, qty: 2 }], receiverName: 'Lan', payments: [{ method: 'cash', amount: 700000 }] }));
     expect(h.lines.find((l: any) => l.id === l1.id).deliveredQty).toBe(2);

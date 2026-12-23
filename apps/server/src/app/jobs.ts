@@ -618,7 +618,7 @@ export function createJob(ctx: AppContext, actor: Actor, i: z.infer<typeof JobCr
   const shop = getShop(ctx);
   const deposit = i.deposit?.amount ?? 0;
   if (i.kind !== 'alter' && shop.minDepositPct > 0 && deposit * 100 < due * shop.minDepositPct)
-    warnings.push(`Tiền cọc thấp hơn mức tối thiểu ${shop.minDepositPct}% (${Math.ceil((due * shop.minDepositPct) / 100)} đ)`);
+    warnings.push(`Tiền cọc thấp hơn mức tối thiểu ${shop.minDepositPct}% (${(Math.ceil((due * shop.minDepositPct) / 100)).toLocaleString('vi-VN')} đ)`);
   const id = uuidv7();
   const now = ctx.now();
   ctx.db.tx(() => {
@@ -740,7 +740,7 @@ export function addExtras(ctx: AppContext, actor: Actor, id: string, i: z.infer<
     const round = (job.extra_round as number) + 1;
     ctx.db.run('UPDATE jobs SET extra_round = ?, updated_by = ?, updated_at = ? WHERE id = ?', round, actor.userId, ctx.now(), id);
     insertLines(ctx, actor, job, priced, 'pending', round);
-    event(ctx, actor, id, 'extra', job.status, job.status, i.note || `Phát sinh lần ${round - 1}: ${priced.reduce((a, x) => a + x.amount, 0)} đ`, { lines: priced.length });
+    event(ctx, actor, id, 'extra', job.status, job.status, i.note || `Phát sinh lần ${round - 1}: ${priced.reduce((a, x) => a + x.amount, 0).toLocaleString('vi-VN')} đ`, { lines: priced.length });
   });
   ctx.notify('jobs');
   return jobDto(ctx, id);
@@ -1245,7 +1245,7 @@ export function handover(ctx: AppContext, actor: Actor, id: string, i: z.infer<t
     const due = jobDue(m.approved, job.discount);
     const need = Math.max(0, Math.round((due * after) / (total.q as number)) - m.paid);
     const paying = i.payments.reduce((a, p) => a + p.amount, 0);
-    if (paying < need) throw badRequest(`Thu ít nhất ${need} đ cho phần hàng giao`);
+    if (paying < need) throw badRequest(`Thu ít nhất ${need.toLocaleString('vi-VN')} đ cho phần hàng giao`);
     if (m.paid + paying > due) throw badRequest('Tiền thu vượt số phải trả');
     insertPayments(ctx, actor, id, i.payments, 'Thu khi giao từng món', day);
     for (const [lineId, n] of add) ctx.db.run('UPDATE job_lines SET delivered_qty = delivered_qty + ? WHERE id = ?', n, lineId);
@@ -1271,7 +1271,7 @@ export function deliver(ctx: AppContext, actor: Actor, id: string, i: z.infer<ty
     const due = jobDue(m.approved, job.discount);
     const balance = due - m.paid;
     const paying = i.payments.reduce((a, p) => a + p.amount, 0);
-    if (paying !== Math.max(balance, 0)) throw badRequest(`Tiền thu phải bằng số còn phải trả: ${Math.max(balance, 0)} đ`);
+    if (paying !== Math.max(balance, 0)) throw badRequest(`Tiền thu phải bằng số còn phải trả: ${Math.max(balance, 0).toLocaleString('vi-VN')} đ`);
     insertPayments(ctx, actor, id, i.payments, 'Thu khi trả hàng', day);
     if (balance < 0) insertRefund(ctx, actor, id, i.refundMethod, -balance, 'Trả lại tiền thừa khi trả hàng', day, null);
     const lines = ctx.db.all<Row>("SELECT * FROM job_lines WHERE job_id = ? AND state = 'approved' ORDER BY round, sort", id);
