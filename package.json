@@ -1,6 +1,6 @@
 {
   "name": "holo-tailor",
-  "version": "0.1.5",
+  "version": "0.1.6",
   "private": true,
   "type": "module",
   "description": "HOLO Tailor - quản lý tiệm may đo, sửa quần áo, đồng phục: đơn may nhiều trạng thái, số đo theo phiên bản, hẹn thử, công đoạn và tiền công thợ, kho vải, thu chi; chạy trên máy hoặc trên VPS",

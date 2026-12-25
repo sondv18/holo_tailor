@@ -45,7 +45,12 @@ export function report(ctx: AppContext, actor: Actor, from: string, to: string):
   for (const r of q(`SELECT j.kind, COUNT(*) AS n, SUM(j.due) AS rev FROM jobs j WHERE ${done} GROUP BY j.kind`, from, to)) byKind[r.kind as JobKind] = { jobs: r.n, revenue: r.rev };
   const received = one('SELECT COUNT(*) AS n FROM jobs WHERE day >= ? AND day <= ?', from, to).n as number;
   const cancelled = one("SELECT COUNT(*) AS n FROM jobs WHERE status = 'cancelled' AND day >= ? AND day <= ?", from, to).n as number;
-  const refunds = one("SELECT COALESCE(SUM(amount),0) AS s FROM job_payments WHERE kind = 'refund' AND day >= ? AND day <= ?", from, to).s as number;
+  // Chỉ hoàn tiền lập SAU khi trả hàng mới giảm lãi: tiền thừa và cọc trả lại khi hủy (không có client_key) chưa từng là doanh thu
+  const refunds = one(
+    "SELECT COALESCE(SUM(p.amount),0) AS s FROM job_payments p JOIN jobs j ON j.id = p.job_id WHERE p.kind = 'refund' AND p.client_key IS NOT NULL AND j.status = 'delivered' AND p.created_at >= j.delivered_at AND p.day >= ? AND p.day <= ?",
+    from,
+    to,
+  ).s as number;
   const byMethod = Object.fromEntries(PAY_METHODS.map((m) => [m, 0])) as Record<PayMethod, number>;
   for (const r of q("SELECT method, SUM(CASE WHEN kind = 'refund' THEN -amount ELSE amount END) AS s FROM job_payments WHERE day >= ? AND day <= ? GROUP BY method", from, to))
     byMethod[r.method as PayMethod] = r.s;
